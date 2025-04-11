@@ -1,35 +1,48 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Facial Recognition</title>
-    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-    <div class="container">
-        <h1>Facial Recognition</h1>
-        <p class="description">Upload a face image to match with your webcam</p>
-        
-        <form action="/process" method="post" enctype="multipart/form-data">
-            <div class="file-input-container">
-                <label for="first_face_file">Select the face image:</label><br>
-                <input type="file" id="first_face_file" name="first_face_file" accept="image/*"><br>
-                <small>Supported formats: JPG, PNG</small>
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="welcome-message">
+        <h1>WELCOME, {{ username }}</h1>
+        <p>FACESCAN360 SYSTEM READY</p>
+    </div>
+    
+    <div class="recent-reports">
+        <h2>YOUR RECENT SCANS</h2>
+        {% if reports %}
+        <div class="reports-preview">
+            {% for report in reports %}
+            <div class="report-preview">
+                <img src="data:image/jpeg;base64,{{ report['image_data'] }}" alt="Recent scan">
+                <div class="report-info">
+                    <span class="confidence">{{ report['match_confidence'] }}%</span>
+                    <span class="date">{{ report['created_at'] }}</span>
+                </div>
             </div>
-            
-            <div class="instructions">
-                <h3>Instructions:</h3>
-                <ol>
-                    <li>Upload a clear image of the face you want to recognize</li>
-                    <li>After submitting, the app will access your webcam</li>
-                    <li>Position yourself in front of the camera</li>
-                    <li>The app will try to match your face for 30 seconds</li>
-                </ol>
+            {% endfor %}
+        </div>
+        <a href="{{ url_for('reports') }}" class="view-all">VIEW ALL REPORTS →</a>
+        {% else %}
+        <p class="no-reports">No recent scans found</p>
+        {% endif %}
+    </div>
+    
+    <div class="scan-section">
+        <h2>NEW FACE SCAN</h2>
+        <form method="POST" action="/process" enctype="multipart/form-data">
+            <div class="file-upload">
+                <input type="file" id="faceFile" name="first_face_file" accept="image/*" required>
+                <label for="faceFile" class="upload-label">
+                    <span class="upload-icon">⎘</span>
+                    <span class="upload-text">SELECT FACE IMAGE</span>
+                    <span id="fileName" class="file-name">NO FILE SELECTED</span>
+                </label>
             </div>
-            
-            <input type="submit" value="Start Recognition" class="submit-btn">
+            <button type="submit" class="scan-button">
+                <span class="button-text">INITIATE FACE SCAN</span>
+                <span class="button-icon">▶</span>
+            </button>
         </form>
     </div>
-</body>
-</html>
+</div>
+{% endblock %}

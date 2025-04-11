@@ -1,0 +1,38 @@
+{% extends "base_auth.html" %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h2>SYSTEM LOGIN</h2>
+            <div class="pulse-animation"></div>
+        </div>
+        
+        <form method="POST" class="auth-form">
+            <div class="input-group">
+                <label for="username">USERNAME</label>
+                <input type="text" id="username" name="username" required>
+                <div class="input-underline"></div>
+            </div>
+            
+            <div class="input-group">
+                <label for="password">PASSWORD</label>
+                <input type="password" id="password" name="password" required>
+                <div class="input-underline"></div>
+            </div>
+            
+            <button type="submit" class="auth-button">
+                <span>ACCESS</span>
+                <div class="button-loader"></div>
+            </button>
+        </form>
+        
+        <div class="auth-footer">
+            <span>NEW USER?</span>
+            <a href="{{ url_for('register') }}">REQUEST ACCESS</a>
+        </div>
+    </div>
+    
+    <div class="auth-particles" id="particles-js"></div>
+</div>
+{% endblock %}
