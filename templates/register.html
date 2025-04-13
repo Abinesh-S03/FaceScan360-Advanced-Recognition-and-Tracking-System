@@ -1,38 +1,37 @@
-{% extends "base_auth.html" %}
-
-{% block content %}
-<div class="auth-container">
-    <div class="auth-card">
-        <div class="auth-header">
-            <h2>REGISTER ACCESS</h2>
-            <div class="pulse-animation"></div>
-        </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="scanlines"></div>
+    <div class="container">
+        <h1 class="glitch" data-text="Register Operator">Register Operator</h1>
         
-        <form method="POST" class="auth-form">
-            <div class="input-group">
-                <label for="username">USERNAME</label>
-                <input type="text" id="username" name="username" required>
-                <div class="input-underline"></div>
-            </div>
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <p class="{{ category }}">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        <form method="POST">
+            <label for="username">> Username:</label>
+            <input type="text" id="username" name="username" required>
             
-            <div class="input-group">
-                <label for="password">PASSWORD</label>
-                <input type="password" id="password" name="password" required>
-                <div class="input-underline"></div>
-            </div>
+            <label for="password">> Password:</label>
+            <input type="password" id="password" name="password" required>
             
-            <button type="submit" class="auth-button">
-                <span>REGISTER</span>
-                <div class="button-loader"></div>
-            </button>
+            <button type="submit">> Register</button>
         </form>
-        
-        <div class="auth-footer">
-            <span>HAVE ACCESS?</span>
-            <a href="{{ url_for('login') }}">LOGIN HERE</a>
-        </div>
+        <a href="{{ url_for('login') }}">> Access Existing Profile</a>
     </div>
-    
-    <div class="auth-particles" id="particles-js"></div>
-</div>
-{% endblock %}
+</body>
+</html>

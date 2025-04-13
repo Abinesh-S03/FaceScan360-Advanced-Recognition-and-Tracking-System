@@ -1,48 +1,61 @@
-{% extends "base.html" %}
-
-{% block content %}
-<div class="dashboard">
-    <div class="welcome-message">
-        <h1>WELCOME, {{ username }}</h1>
-        <p>FACESCAN360 SYSTEM READY</p>
-    </div>
-    
-    <div class="recent-reports">
-        <h2>YOUR RECENT SCANS</h2>
-        {% if reports %}
-        <div class="reports-preview">
-            {% for report in reports %}
-            <div class="report-preview">
-                <img src="data:image/jpeg;base64,{{ report['image_data'] }}" alt="Recent scan">
-                <div class="report-info">
-                    <span class="confidence">{{ report['match_confidence'] }}%</span>
-                    <span class="date">{{ report['created_at'] }}</span>
-                </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FaceScan360</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <canvas id="digital-rain"></canvas>
+    <div class="scanlines"></div>
+    <div class="dashboard-container">
+        <div class="header">
+            <h1 class="glitch" data-text="FaceScan360">FaceScan360</h1>
+            <div class="user-info">
+                <p>> Operator: {{ username }}</p>
+                <p>> System Time: {{ current_time }}</p>
+                <p>> Version: {{ version }}</p>
             </div>
-            {% endfor %}
         </div>
-        <a href="{{ url_for('reports') }}" class="view-all">VIEW ALL REPORTS →</a>
-        {% else %}
-        <p class="no-reports">No recent scans found</p>
-        {% endif %}
-    </div>
-    
-    <div class="scan-section">
-        <h2>NEW FACE SCAN</h2>
-        <form method="POST" action="/process" enctype="multipart/form-data">
-            <div class="file-upload">
-                <input type="file" id="faceFile" name="first_face_file" accept="image/*" required>
-                <label for="faceFile" class="upload-label">
-                    <span class="upload-icon">⎘</span>
-                    <span class="upload-text">SELECT FACE IMAGE</span>
-                    <span id="fileName" class="file-name">NO FILE SELECTED</span>
-                </label>
+        
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <p class="{{ category }}">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        <div class="dashboard-grid">
+            <div class="card scan-card">
+                <h3 class="glitch" data-text="Initiate Scan">Initiate Scan</h3>
+                <p>> Begin biometric analysis</p>
+                <a href="{{ url_for('scan') }}" class="action-button">> Execute</a>
             </div>
-            <button type="submit" class="scan-button">
-                <span class="button-text">INITIATE FACE SCAN</span>
-                <span class="button-icon">▶</span>
-            </button>
-        </form>
+            <div class="card reports-card">
+                <h3 class="glitch" data-text="Access Archives">Access Archives</h3>
+                <p>> Review past scans</p>
+                <a href="{{ url_for('reports') }}" class="action-button">> Retrieve</a>
+            </div>
+            <div class="card stats-card">
+                <h3 class="glitch" data-text="System Status">System Status</h3>
+                <p id="scan-count">> Scans: 0</p>
+                <p id="uptime">> Uptime: 0s</p>
+                <p>> Memory: Optimal</p>
+            </div>
+            <div class="card logout-card">
+                <h3 class="glitch" data-text="Disconnect">Disconnect</h3>
+                <p>> Terminate session</p>
+                <a href="{{ url_for('logout') }}" class="action-button">> Exit</a>
+            </div>
+        </div>
+        
+        <div class="hud-overlay"></div>
     </div>
-</div>
-{% endblock %}
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

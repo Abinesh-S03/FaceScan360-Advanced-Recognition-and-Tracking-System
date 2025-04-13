@@ -1,38 +1,35 @@
-{% extends "base_auth.html" %}
-
-{% block content %}
-<div class="auth-container">
-    <div class="auth-card">
-        <div class="auth-header">
-            <h2>SYSTEM LOGIN</h2>
-            <div class="pulse-animation"></div>
-        </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="scanlines"></div>
+    <div class="container scanner-container">
+        <h1 class="glitch" data-text="Operator Login">Operator Login</h1>
         
-        <form method="POST" class="auth-form">
-            <div class="input-group">
-                <label for="username">USERNAME</label>
-                <input type="text" id="username" name="username" required>
-                <div class="input-underline"></div>
-            </div>
-            
-            <div class="input-group">
-                <label for="password">PASSWORD</label>
-                <input type="password" id="password" name="password" required>
-                <div class="input-underline"></div>
-            </div>
-            
-            <button type="submit" class="auth-button">
-                <span>ACCESS</span>
-                <div class="button-loader"></div>
-            </button>
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <p class="{{ category }}">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        <form method="POST">
+            <p><label>> Username: <input type="text" name="username" required></label></p>
+            <p><label>> Password: <input type="password" name="password" required></label></p>
+            <button type="submit" class="action-button">> Login</button>
         </form>
         
-        <div class="auth-footer">
-            <span>NEW USER?</span>
-            <a href="{{ url_for('register') }}">REQUEST ACCESS</a>
-        </div>
+        <a href="{{ url_for('register') }}" class="action-button">> Register</a>
     </div>
-    
-    <div class="auth-particles" id="particles-js"></div>
-</div>
-{% endblock %}
+    <div class="hud-overlay"></div>
+</body>
+</html>
